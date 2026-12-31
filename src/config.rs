@@ -68,7 +68,7 @@ lazy_static::lazy_static! {
     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
     pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new(DEFAULT_SERVER.to_owned());
     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
-    pub static ref APP_NAME: RwLock<String> = RwLock::new("MyRemote".to_owned());
+    pub static ref APP_NAME: RwLock<String> = RwLock::new("SmartRemoteMonitor".to_owned());
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
@@ -80,7 +80,7 @@ lazy_static::lazy_static! {
     pub static ref OVERWRITE_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     // The open source server has no account API, so the login UI would only ever fail.
     pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([("disable-account".to_owned(), "Y".to_owned())]));
-    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([("hide-powered-by-me".to_owned(), "Y".to_owned())]));
 }
 
 #[cfg(target_os = "android")]
@@ -116,12 +116,12 @@ const CHARS: &[char] = &[
 
 /// Our own server and its public key, set when building. A local build without them talks to
 /// localhost, never to RustDesk's public servers.
-pub const DEFAULT_SERVER: &str = match option_env!("MYREMOTE_SERVER") {
+pub const DEFAULT_SERVER: &str = match option_env!("SMARTREMOTEMONITOR_SERVER") {
     Some(server) => server,
     None => "127.0.0.1",
 };
 pub const RENDEZVOUS_SERVERS: &[&str] = &[DEFAULT_SERVER];
-pub const RS_PUB_KEY: &str = match option_env!("MYREMOTE_KEY") {
+pub const RS_PUB_KEY: &str = match option_env!("SMARTREMOTEMONITOR_KEY") {
     Some(key) => key,
     None => "",
 };
